@@ -30,5 +30,15 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nusratjahan7/eventHive.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nusratjahan7/eventHive/issues"
+  },
+  "homepage": "https://github.com/nusratjahan7/eventHive#readme"
 }
