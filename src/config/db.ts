@@ -1,9 +1,29 @@
-import { Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 import { env } from ".";
 
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,
 });
+
+export type Queryable = Pool | PoolClient;
+
+export async function withTransaction<T>(
+  callback: (client: PoolClient) => Promise<T>,
+): Promise<T> {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+    const result = await callback(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
 
 export const initDB = async () => {
   try {
