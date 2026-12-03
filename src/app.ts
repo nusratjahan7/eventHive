@@ -3,6 +3,7 @@ import express, {
   type Request,
   type Response,
 } from "express";
+import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
 
 const app: Application = express();
 
@@ -21,5 +22,6 @@ app.get("/", (req: Request, res: Response) => {
     author: "PH",
   });
 });
-
+app.use(notFoundHandler);
+app.use(errorHandler);
 export default app;
