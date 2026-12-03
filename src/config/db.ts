@@ -25,7 +25,7 @@ export async function withTransaction<T>(
   }
 }
 
-export const initDB = async () => {
+async function initializeDB(): Promise<void> {
   try {
     await pool.query(`
             CREATE TABLE IF NOT EXISTS users (
@@ -95,6 +95,18 @@ export const initDB = async () => {
 
     console.log("Database connected!!");
   } catch (error) {
-    console.log(error);
+    console.error("Database initialization failed:", error);
+    throw error;
   }
-};
+}
+
+let databaseInitialization: Promise<void> | undefined;
+
+export function initDB(): Promise<void> {
+  databaseInitialization ??= initializeDB().catch((error: unknown) => {
+    databaseInitialization = undefined;
+    throw error;
+  });
+
+  return databaseInitialization;
+}

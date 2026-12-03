@@ -4,6 +4,7 @@ import express, {
   type Response,
 } from "express";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
+import { initDB } from "./config/db";
 import authRoutes from "./modules/auth/auth.routes";
 import eventRoutes from "./modules/event/event.routes";
 import bookingRoutes from "./modules/booking/booking.routes";
@@ -13,6 +14,13 @@ const app: Application = express();
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
+
+app.use((_req, _res, next) => {
+  initDB().then(
+    () => next(),
+    (error: unknown) => next(error),
+  );
+});
 
 // console.log(pool);
 

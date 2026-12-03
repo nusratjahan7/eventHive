@@ -3,10 +3,13 @@ import { env } from "./config";
 import { initDB } from "./config/db";
 
 const main = async () => {
-  initDB();
+  await initDB();
   app.listen(env.PORT, () => {
     console.log(`The Express server is running on the port ${env.PORT}`);
   });
 };
 
-main();
+main().catch((error: unknown) => {
+  console.error("Server startup failed:", error);
+  process.exitCode = 1;
+});
