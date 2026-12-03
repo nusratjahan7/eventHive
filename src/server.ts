@@ -1,6 +1,12 @@
+import app from "./app";
+import { env } from "./config";
 import { initDB } from "./config/db";
 
-initDB().catch((error: unknown) => {
-  console.error("Database initialization failed:", error);
-  process.exitCode = 1;
-});
+const main = async () => {
+  initDB();
+  app.listen(env.PORT, () => {
+    console.log(`The Express server is running on the port ${env.PORT}`);
+  });
+};
+
+main();
